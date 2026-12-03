@@ -93,7 +93,7 @@ set_default_env_variable ARLAS_DRAW_ACTIVE_DASHES "[1]"
 set_default_env_variable ARLAS_DRAW_INACTIVE_COLOR "#3bb2d0"
 set_default_env_variable ARLAS_DRAW_INACTIVE_OPACITY "0.1"
 set_default_env_variable ARLAS_DRAW_INACTIVE_DASHES "[1]"
-
+set_default_env_variable NGINX_WORKER_PROCESSES "auto"
 
 # All variables that need to be substituted in settings.yaml
 SETTINGS_VARS="ARLAS_SERVER_URL
@@ -181,4 +181,4 @@ NGINX_SUBST=$(printf '$%s ' $NGINX_VARS)
 envsubst "$NGINX_SUBST" < /etc/nginx/conf.d/default.conf > /etc/nginx/conf.d/default.conf.tmp
 cat /etc/nginx/conf.d/default.conf.tmp > /etc/nginx/conf.d/default.conf
 
-nginx -g "daemon off;"
+nginx -g "worker_processes ${NGINX_WORKER_PROCESSES}; daemon off;"
